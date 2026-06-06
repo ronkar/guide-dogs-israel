@@ -1,0 +1,328 @@
+/* ══════════════════════════════════════════════
+   Iron Dome Game – Styles
+   ══════════════════════════════════════════════ */
+
+.iron-dome-root {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: #030309;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Courier New", Courier, monospace;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* ── HUD ─────────────────────────────────────── */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  flex-shrink: 0;
+  padding: 8px 24px;
+  background: rgba(4, 8, 28, 0.97);
+  border-bottom: 2px solid rgba(40, 130, 255, 0.45);
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.hud-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.hud-right { align-items: flex-end; }
+
+.hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hud-title {
+  font-size: clamp(0.85rem, 3vw, 1.45rem);
+  font-weight: 900;
+  color: #44aaff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 14px rgba(68, 170, 255, 0.85), 0 0 30px rgba(68, 170, 255, 0.4);
+  white-space: nowrap;
+}
+
+.hud-label {
+  font-size: clamp(0.52rem, 1.5vw, 0.66rem);
+  color: rgba(80, 190, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.hud-val {
+  font-size: clamp(1.1rem, 4vw, 1.55rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.45);
+  letter-spacing: 1px;
+}
+
+.conn-dot {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+.conn-dot.online  { color: #22dd55; text-shadow: 0 0 6px #22dd55; }
+.conn-dot.offline { color: #ff4444; }
+
+.hbar-wrap {
+  width: min(130px, 28vw);
+  height: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hbar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.35s ease, background 0.35s ease;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ── Canvas wrapper ──────────────────────────── */
+.canvas-wrap {
+  position: relative;
+  flex: 1 1 0;
+  width: 100%;
+  /* center the canvas inside the remaining space */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #030309;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  /* scale to fill available space while keeping 900:600 ratio */
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 900 / 600;
+  touch-action: none;
+}
+
+canvas.cursor-cross { cursor: crosshair; }
+
+/* ── Screen shake ────────────────────────────── */
+@keyframes shake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  15%  { transform: translate(-5px, -4px) rotate(-0.4deg); }
+  30%  { transform: translate(5px, 3px) rotate(0.4deg); }
+  45%  { transform: translate(-4px, 5px) rotate(-0.3deg); }
+  60%  { transform: translate(4px, -3px) rotate(0.3deg); }
+  75%  { transform: translate(-2px, 2px) rotate(-0.15deg); }
+  90%  { transform: translate(2px, -1px) rotate(0.1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.canvas-wrap.shake {
+  animation: shake 0.55s ease-out;
+}
+
+/* ── Overlay ─────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 20, 0.78);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 10;
+  padding: 12px;
+}
+
+.card {
+  background: linear-gradient(160deg, rgba(8, 18, 55, 0.97), rgba(4, 10, 35, 0.97));
+  border: 2px solid rgba(55, 140, 255, 0.55);
+  border-radius: 14px;
+  padding: clamp(18px, 5vw, 42px) clamp(16px, 6vw, 54px);
+  text-align: center;
+  color: #ffffff;
+  max-width: 500px;
+  width: 100%;
+  box-shadow:
+    0 0 50px rgba(55, 140, 255, 0.28),
+    inset 0 0 40px rgba(10, 40, 120, 0.25);
+  animation: cardIn 0.25s ease;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+}
+
+.card h1 {
+  font-size: clamp(1.8rem, 7vw, 2.8rem);
+  font-weight: 900;
+  margin: 0 0 8px;
+  color: #55bbff;
+  text-shadow: 0 0 22px rgba(85, 187, 255, 0.8), 0 0 50px rgba(85, 187, 255, 0.3);
+  letter-spacing: 3px;
+}
+
+.game-over-title {
+  color: #ff6633 !important;
+  text-shadow: 0 0 22px rgba(255, 100, 50, 0.8) !important;
+}
+
+.subtitle {
+  color: rgba(185, 210, 255, 0.82);
+  margin: 0 0 18px;
+  font-size: clamp(0.85rem, 3vw, 1.05rem);
+  direction: rtl;
+}
+
+/* ── Instructions ────────────────────────────── */
+.instructions {
+  text-align: right;
+  direction: rtl;
+  background: rgba(10, 25, 70, 0.55);
+  border: 1px solid rgba(55, 140, 255, 0.2);
+  border-radius: 9px;
+  padding: clamp(10px, 3vw, 16px) clamp(12px, 4vw, 20px);
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: clamp(0.78rem, 2.5vw, 0.9rem);
+  color: rgba(195, 218, 255, 0.88);
+  line-height: 1.5;
+}
+
+/* ── Buttons ─────────────────────────────────── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1555a0, #0b3070);
+  color: #77ddff;
+  border: 2px solid rgba(70, 160, 255, 0.65);
+  padding: clamp(10px, 3vw, 13px) clamp(20px, 5vw, 36px);
+  font-size: clamp(0.85rem, 3vw, 1.05rem);
+  font-weight: 700;
+  font-family: "Courier New", monospace;
+  letter-spacing: 3px;
+  border-radius: 7px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.18s ease;
+  box-shadow: 0 0 20px rgba(70, 160, 255, 0.3);
+  /* big tap target on mobile */
+  min-height: 44px;
+}
+.btn-primary:hover  { background: linear-gradient(135deg, #2068bb, #1545a0); box-shadow: 0 0 34px rgba(70,160,255,0.55); transform: translateY(-2px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  background: rgba(20, 30, 70, 0.8);
+  color: rgba(160, 200, 255, 0.85);
+  border: 1px solid rgba(70, 130, 255, 0.35);
+  padding: clamp(10px, 3vw, 13px) clamp(16px, 4vw, 28px);
+  font-size: clamp(0.82rem, 2.8vw, 0.95rem);
+  font-family: "Courier New", monospace;
+  letter-spacing: 2px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  min-height: 44px;
+}
+.btn-secondary:hover { background: rgba(30,50,110,0.9); border-color: rgba(70,130,255,0.6); color: rgba(190,220,255,1); }
+
+/* ── Stats ───────────────────────────────────── */
+.stats {
+  margin: 18px 0 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  background: rgba(10, 25, 65, 0.55);
+  border-radius: 7px;
+  border: 1px solid rgba(70, 130, 255, 0.18);
+  color: rgba(190, 215, 255, 0.85);
+  font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+  direction: rtl;
+}
+
+.stat-val {
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* ── Leaderboard ─────────────────────────────── */
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 22px;
+  font-size: clamp(0.78rem, 2.5vw, 0.92rem);
+}
+.lb-table th {
+  color: rgba(100, 180, 255, 0.8);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(70, 130, 255, 0.3);
+}
+.lb-table td {
+  padding: 8px 10px;
+  color: rgba(200, 220, 255, 0.85);
+  border-bottom: 1px solid rgba(40, 70, 130, 0.3);
+}
+.lb-gold   td { color: #ffd700; }
+.lb-silver td { color: #c0c0c0; }
+.lb-bronze td { color: #cd7f32; }
+
+/* ── Tablet (portrait) ───────────────────────── */
+@media (max-width: 920px) {
+  .hud { padding: 6px 10px; gap: 6px; }
+  .hud-block { min-width: 80px; }
+  .hud-title { letter-spacing: 2px; }
+}
+
+/* ── Phone ───────────────────────────────────── */
+@media (max-width: 500px) {
+  .hud-title { letter-spacing: 1px; }
+  .card { padding: 16px 14px; }
+  .card h1 { letter-spacing: 1px; }
+  .btn-row { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+}
